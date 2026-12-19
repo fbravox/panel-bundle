@@ -3,105 +3,192 @@
 {% trans_default_domain 'NovosgaPanelBundle' %}
 
 {% block body %}
-    <div class="d-flex">
+    <div class="d-flex align-items-start mb-3">
         <div>
-            <h1>
-                <i class="fa fa-tv" aria-hidden="true"></i> {{ 'title'|trans }}
-            </h1>
+            <h1><i class="fa fa-tv" aria-hidden="true"></i> {{ 'title'|trans }}</h1>
             <p>{{ 'subtitle'|trans }}</p>
         </div>
-        <div class="ms-auto mt-3">
+        <div class="ms-auto mt-3 d-flex gap-2">
             {% if entity.id %}
-                <a href="{{ path('painel_show', { publicId: entity.publicId }) }}" class="btn btn-outline-success ms-2" target="_blank">
-                    <i class="fa fa-tv"></i>
-                    {{ 'button.open_painel'|trans }}
+                <a href="{{ path('painel_show', { publicId: entity.publicId }) }}" class="btn btn-outline-success" target="_blank" rel="noopener">
+                    <i class="fa fa-tv"></i> {{ 'button.open_painel'|trans }}
                 </a>
             {% endif %}
+            <a href="{{ path('novosga_panel_index') }}" class="btn btn-link text-decoration-none">
+                <i class="fa fa-chevron-left"></i> {{ 'button.back'|trans }}
+            </a>
         </div>
     </div>
 
     {{ form_start(form) }}
+    {% include 'flashMessages.html.twig' %}
+    {{ form_errors(form) }}
 
-        {% include 'flashMessages.html.twig' %}
-
-        <div class="row">
-            <div class="col col-12 col-md-6 col-lg-4">
-                {{ form_row(form.nome) }}
-                
-                <fieldset class="mt-4">
-                    <legend class="fs-6 fw-semibold text-muted text-uppercase mb-3">{{ 'section.aparencia'|trans }}</legend>
-
+    <div class="row g-3">
+        <div class="col-12 col-xl-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5">Identificação e serviços</h2>
+                    {{ form_row(form.nome) }}
+                    {{ form_row(form.servicos) }}
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-xl-8">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5">Aparência básica</h2>
                     {{ form_row(form.logo) }}
-
-                    <div class="row row-cols-2">
-                        <div class="col">
-                            {{ form_row(form.corFundoDestaque) }}
-                        </div>
-                        <div class="col">
-                            {{ form_row(form.corFundoHistorico) }}
-                        </div>
-                        <div class="col">
-                            {{ form_row(form.corFundoRodape) }}
-                        </div>
-                        <div class="col">
-                            {{ form_row(form.corFundoRelogio) }}
-                        </div>
-                    </div>
-                </fieldset>
-            </div>
-            <div class="col col-12 col-md-6 col-lg-4">
-                {{ form_row(form.servicos) }}
-            </div>
-            <div class="col offset-lg-1 col-12 col-lg-3">
-                <div class="card border-secondary mb-4">
-                    <div class="card-body">
-                        <h5 class="card-title d-flex align-items-center gap-2">
-                            <i class="fa fa-tv text-primary"></i>
-                            <strong>Mangati Painel</strong>
-                        </h5>
-                        
-                        <p class="text-muted small mb-3">
-                            Precisa de mais liberdade para customizar seu painel? Conheça o <strong>Mangati Painel</strong>,
-                            uma plataforma completa com templates, widgets e muito mais.
-                        </p>
-                        <ul class="list-unstyled small mb-4">
-                            <li class="mb-1"><i class="bi bi-layout-text-window-reverse text-primary me-1"></i> Templates customizados</li>
-                            <li class="mb-1"><i class="bi bi-puzzle text-primary me-1"></i> Integração com NovoSGA (v1.x, v2.x)</li>
-                            <li class="mb-1"><i class="bi bi-cloud-sun text-primary me-1"></i> Clima e tempo</li>
-                            <li class="mb-1"><i class="bi bi-newspaper text-primary me-1"></i> Notícias (RSS/Atom)</li>
-                            <li class="mb-1"><i class="bi bi-youtube text-primary me-1"></i> YouTube e Playlist</li>
-                            <li class="mb-1"><i class="bi bi-code-slash text-primary me-1"></i> HTML / iFrame</li>
-                            <li class="mb-1"><i class="bi bi-megaphone text-primary me-1"></i> Comunicados</li>
-                            <li class="mb-1"><i class="bi bi-tv text-primary me-1"></i> IPTV</li>
-                        </ul>
-                        <a href="https://painel.mangati.com/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm w-100">
-                            Acessar a plataforma <i class="bi bi-arrow-right"></i>
-                        </a>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">{{ form_row(form.corFundoDestaque) }}</div>
+                        <div class="col-12 col-md-6">{{ form_row(form.corFundoHistorico) }}</div>
+                        <div class="col-12 col-md-6">{{ form_row(form.corFundoRodape) }}</div>
+                        <div class="col-12 col-md-6">{{ form_row(form.corFundoRelogio) }}</div>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
 
-        <div class="d-flex align-items-center mt-4">
-            <button type="submit" class="btn btn-primary">
-                <i class="fa fa-check"></i>
-                {{ 'button.save'|trans }}
-            </button>
-
-            <a href="{{ path('novosga_panel_index') }}" class="btn btn-link text-decoration-none ms-2">
-                <i class="fa fa-chevron-left"></i>
-                {{ 'button.back'|trans }}
-            </a>
-
-            {% if entity.id %}
-                <div class="ms-auto">
-                    <button type="submit" form="form-delete" class="btn btn-danger">
-                        <i class="fa fa-trash"></i>
-                        {{ 'button.delete'|trans }}
-                    </button>
+    {% set config = form.configuracao %}
+    <div class="card mt-4">
+        <div class="card-header"><h2 class="h5 mb-0">Configuração do painel</h2></div>
+        <div class="card-body">
+            <ul class="nav nav-tabs" role="tablist">
+                <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#panel-general" type="button" role="tab">Geral</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#panel-featured" type="button" role="tab">Chamada atual</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#panel-history" type="button" role="tab">Histórico</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#panel-footer-clock" type="button" role="tab">Rodapé e relógio</button></li>
+                <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#panel-audio" type="button" role="tab">Alertas e vocalização</button></li>
+            </ul>
+            <div class="tab-content border border-top-0 rounded-bottom p-3">
+                <div class="tab-pane fade show active" id="panel-general" role="tabpanel">
+                    <div class="row g-3">
+                        <div class="col-12 col-md-4">{{ form_row(config.reconnectTime) }}</div>
+                        <div class="col-12 col-md-4">{{ form_row(config.appearanceLayout) }}</div>
+                        <div class="col-12 col-md-4">{{ form_row(config.appearanceMargin) }}</div>
+                        <div class="col-12 col-md-6">{{ form_row(config.appearanceBackgroundColor) }}</div>
+                        <div class="col-12 col-md-6">{{ form_row(config.reviewFontFamily) }}</div>
+                        <div class="col-12 col-md-4">{{ form_row(config.reviewCardBorderColor) }}</div>
+                        <div class="col-12 col-md-4">{{ form_row(config.reviewCardRadius) }}</div>
+                        <div class="col-12 col-md-4">{{ form_row(config.reviewCardGap) }}</div>
+                    </div>
                 </div>
-            {% endif %}
+
+                <div class="tab-pane fade" id="panel-featured" role="tabpanel">
+                    <div class="row g-3">
+                        {% for field in [config.featuredBackgroundMode, config.featuredCustomBackground, config.featuredFontColor, config.featuredFontFamily, config.featuredLabel, config.featuredLabelSize, config.featuredDeskSize, config.featuredTicketSize, config.featuredCustomerSize, config.featuredPrioritySize, config.featuredCustomerFormat, config.featuredAnimationPulseMs] %}
+                            <div class="col-12 col-md-6">{{ form_row(field) }}</div>
+                        {% endfor %}
+                        <div class="col-12 col-md-4 pt-2">{{ form_row(config.featuredShowCustomer) }}</div>
+                        <div class="col-12 col-md-4 pt-2">{{ form_row(config.featuredShowPriority) }}</div>
+                        <div class="col-12 col-md-4 pt-2">{{ form_row(config.featuredAnimationEnabled) }}</div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="panel-history" role="tabpanel">
+                    <div class="row g-3">
+                        <div class="col-12 pt-2">{{ form_row(config.historyEnabled) }}</div>
+                        {% for field in [config.historyFontColor, config.historyFontFamily, config.historyLabel, config.historyLabelSize, config.historySize, config.historyGap, config.historyCallsBackgroundMode, config.historyCallsCustomBackground, config.historyCallsFontColor, config.historyCallsFontFamily, config.historyTicketSize, config.historyDeskSize, config.historyCustomerSize, config.historyCustomerFormat] %}
+                            <div class="col-12 col-md-6">{{ form_row(field) }}</div>
+                        {% endfor %}
+                        <div class="col-12 pt-2">{{ form_row(config.historyShowCustomer) }}</div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="panel-footer-clock" role="tabpanel">
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6 pt-2">{{ form_row(config.footerEnabled) }}</div>
+                        <div class="col-12 col-md-6">{{ form_row(config.footerLogoSize) }}</div>
+                        <div class="col-12 col-md-6 pt-2">{{ form_row(config.clockEnabled) }}</div>
+                        {% for field in [config.clockFontColor, config.clockFontFamily, config.clockLabel, config.clockLabelSize, config.clockTimeSize, config.clockDateSize] %}
+                            <div class="col-12 col-md-6">{{ form_row(field) }}</div>
+                        {% endfor %}
+                        <div class="col-12 pt-2">{{ form_row(config.clockShowDate) }}</div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="panel-audio" role="tabpanel">
+                    <div class="row g-3">
+                        <div class="col-12 pt-2">{{ form_row(config.alertEnabled) }}</div>
+                        <div class="col-12 col-md-4">{{ form_row(config.alertType) }}</div>
+                        <div class="col-12 col-md-4">{{ form_row(config.alertVolume) }}</div>
+                        <div class="col-12 col-md-4">{{ form_row(config.alertReinforcement) }}</div>
+
+                        <div class="col-12"><hr><h3 class="h6">Vocalização da chamada</h3></div>
+                        <div class="col-12 pt-2">{{ form_row(config.voiceEnabled) }}</div>
+                        <div class="col-12 col-md-4">{{ form_row(config.voiceLanguage) }}</div>
+                        <div class="col-12 col-md-8">
+                            {{ form_label(config.voiceName) }}
+                            {{ form_widget(config.voiceName) }}
+                            <select id="painel-voice-name-select" class="form-select" data-voice-field="name" aria-describedby="painel-voice-name-help">
+                                <option value="">Automática</option>
+                            </select>
+                            <div id="painel-voice-name-help" class="form-text">As vozes disponíveis dependem do navegador e do dispositivo.</div>
+                            {{ form_errors(config.voiceName) }}
+                        </div>
+                        {% for field in [config.voicePolicy, config.voiceRate, config.voicePitch, config.voiceVolume, config.voiceNameFormat] %}
+                            <div class="col-12 col-md-4">{{ form_row(field) }}</div>
+                        {% endfor %}
+                        <div class="col-12 col-md-6 pt-2">{{ form_row(config.voicePronounceLeadingZeros) }}</div>
+                        <div class="col-12 col-md-6 pt-2">{{ form_row(config.voiceFallbackToTicket) }}</div>
+                        <div class="col-12">{{ form_row(config.voiceCustomText) }}</div>
+                        <div class="col-12">
+                            <h4 class="h6">Ordem dos elementos falados</h4>
+                            {{ form_widget(config.voiceComponents, { attr: { 'data-voice-field': 'components' } }) }}
+                            <div id="painel-voice-components" class="mb-3"></div>
+                            <div class="row g-2 align-items-end">
+                                <div class="col-12 col-md-8">
+                                    <label for="painel-voice-component-type" class="form-label">Adicionar elemento</label>
+                                    <select id="painel-voice-component-type" class="form-select">
+                                        <option value="priority">Prioridade</option>
+                                        <option value="ticket_label">Palavra “Senha”</option>
+                                        <option value="ticket_full">Sigla e número</option>
+                                        <option value="ticket_prefix">Sigla</option>
+                                        <option value="ticket_number">Número</option>
+                                        <option value="client_label">Palavra “Cliente”</option>
+                                        <option value="customer_name">Nome do cliente</option>
+                                        <option value="customer_or_ticket">Nome ou senha</option>
+                                        <option value="local_full">Nome e número do local</option>
+                                        <option value="local_name">Nome do local</option>
+                                        <option value="local_number">Número do local</option>
+                                        <option value="service_name">Serviço</option>
+                                        <option value="custom_text">Texto personalizado</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-md-4"><button type="button" id="painel-add-voice-component" class="btn btn-outline-primary w-100">Adicionar</button></div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="row g-2">
+                                <div class="col-12 col-md-3"><label for="painel-voice-sample-ticket" class="form-label">Senha de exemplo</label><input id="painel-voice-sample-ticket" class="form-control" value="A 0123"></div>
+                                <div class="col-12 col-md-3"><label for="painel-voice-sample-name" class="form-label">Nome de exemplo</label><input id="painel-voice-sample-name" class="form-control" value="Maria da Silva"></div>
+                                <div class="col-12 col-md-3"><label for="painel-voice-sample-local" class="form-label">Local de exemplo</label><input id="painel-voice-sample-local" class="form-control" value="Guichê 4"></div>
+                                <div class="col-12 col-md-3"><label for="painel-voice-sample-service" class="form-label">Serviço de exemplo</label><input id="painel-voice-sample-service" class="form-control" value="Atendimento geral"></div>
+                                <div class="col-12 pt-2"><label class="form-check-label"><input id="painel-voice-sample-priority" class="form-check-input me-2" type="checkbox">Chamada prioritária</label></div>
+                                <div class="col-12"><div id="painel-voice-preview" class="alert alert-light border" aria-live="polite"></div></div>
+                                <div class="col-12 d-flex gap-2">
+                                    <button type="button" id="painel-update-voice-preview" class="btn btn-outline-secondary">Atualizar prévia</button>
+                                    <button type="button" id="painel-play-voice-preview" class="btn btn-outline-primary">Ouvir prévia</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{ form_errors(config) }}
         </div>
+    </div>
+
+    <div class="d-flex align-items-center mt-4">
+        <button type="submit" class="btn btn-primary"><i class="fa fa-check"></i> {{ 'button.save'|trans }}</button>
+        <a href="{{ path('novosga_panel_index') }}" class="btn btn-link text-decoration-none ms-2">{{ 'button.back'|trans }}</a>
+        {% if entity.id %}
+            <div class="ms-auto">
+                <button type="submit" form="form-delete" class="btn btn-danger"><i class="fa fa-trash"></i> {{ 'button.delete'|trans }}</button>
+            </div>
+        {% endif %}
+    </div>
 
     {{ form_end(form) }}
 
@@ -110,4 +197,9 @@
             <input type="hidden" name="_token" value="{{ csrf_token('delete-painel-' ~ entity.id) }}">
         </form>
     {% endif %}
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('bundles/novosga_panel/js/voice-config.js') }}"></script>
 {% endblock %}

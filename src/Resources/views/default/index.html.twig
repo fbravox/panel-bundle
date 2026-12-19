@@ -39,6 +39,12 @@
                         <a href="{{ path('novosga_panel_edit', { id: painel.id }) }}" class="btn btn-secondary ms-1">
                             <i class="fa fa-edit"></i>
                         </a>
+                        <form method="post" action="{{ path('novosga_panel_copy', { id: painel.id }) }}" class="d-inline">
+                            <input type="hidden" name="_token" value="{{ csrf_token('copy-painel-' ~ painel.id) }}">
+                            <button type="submit" class="btn btn-outline-secondary ms-1" title="Copiar painel" aria-label="Copiar painel {{ painel.nome }}">
+                                <i class="fa fa-copy" aria-hidden="true"></i>
+                            </button>
+                        </form>
                     </td>
                 </tr>
             {% endfor %}

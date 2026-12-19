@@ -107,6 +107,11 @@ class PainelFormType extends AbstractType
             'data' => $settings->corFundoRelogio ?: null,
         ]);
 
+        $builder->add('configuracao', PainelConfigurationType::class, [
+            'mapped' => false,
+            'data' => $settings->getConfiguracao(),
+        ]);
+
         // Populate unit-specific choices and pre-select existing services.
         $builder->addEventListener(FormEvents::PRE_SET_DATA, function (FormEvent $event): void {
             $painel = $event->getData();
